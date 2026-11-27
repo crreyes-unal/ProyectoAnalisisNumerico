@@ -1,23 +1,3 @@
-### Red neuronal y entrenamiento en Julia
-
-Se muestra la implementación y el entrenamiento de un modelo de difusión basado en una arquitectura WaveNet simplificada utilizando Flux.jl.
-
-### 0. Dependencias y configuración inicial
-
-Importación de librerías necesarias.
-
-```julia
-using Flux
-using CUDA
-using Statistics
-using Printf
-using Optimisers
-
-device = CUDA.functional() ? gpu : cpu
-println("Dispositivo: ", CUDA.functional() ? "CUDA (GPU)" : "CPU")
-```
-La última parte del código sirve para verificar si hay soporte para GPU mediante el paquete CUDA.
-
 ### 1. Datos y esquema de ruido
 
 Se definen los parámetros de la señal. Además corresponde al proceso directo.
