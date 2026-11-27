@@ -1,24 +1,3 @@
-### Red neuronal y entrenamiento en Julia — Arquitectura de 16 bits (`Float16`)
-
-Este documento muestra la implementación, entrenamiento con pesos maestros en `Float32` y conversión estricta a media precisión de **16 bits (`Float16`)** para la evaluación y difusión inversa de un modelo de difusión 1D basado en `WaveNetMini16` con `Flux.jl`.
-
-### 0. Dependencias y configuración inicial
-
-Importamos las librerías necesarias para la red neuronal, optimización, cálculo espectral y visualización, y detectamos si hay soporte para GPU mediante CUDA.
-
-```julia
-using Flux
-using CUDA
-using Statistics
-using Printf
-using Optimisers
-using Plots
-using FFTW
-
-device = CUDA.functional() ? gpu : cpu
-println("Arquitectura: 16 bits (Float16) | Dispositivo: ", CUDA.functional() ? "CUDA (GPU)" : "CPU")
-```
-
 ### 1. Datos y esquema de ruido
 
 Definimos la señal sinusoidal pura de $440\text{ Hz}$ y los calendarios de varianza ($\beta$, $\alpha$ y $\bar{\alpha}$): una versión maestra en `Float32` para acumular gradientes sin *overflow* durante el entrenamiento y una versión en `Float16` para la inferencia y la difusión inversa.
