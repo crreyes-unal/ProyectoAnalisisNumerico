@@ -1,24 +1,3 @@
-### Red neuronal y entrenamiento en Julia — Arquitectura de 8 bits (FP8 E4M3)
-
-Este documento muestra la implementación, entrenamiento con pesos maestros y evaluación estricta en aritmética de punto flotante de **8 bits (FP8 E4M3)** ($1$ bit de signo, $4$ bits de exponente y $3$ bits fraccionarios; mantisa $n = 4$ bits y redondeo unitario $\epsilon = 2^{-4}$) para un modelo de difusión 1D basado en `WaveNetMini` con `Flux.jl`.
-
-### 0. Dependencias y configuración inicial
-
-Importamos las librerías necesarias para la red neuronal, optimización, cálculo espectral y visualización, y detectamos si hay soporte para GPU mediante CUDA.
-
-```julia
-using Flux
-using CUDA
-using Statistics
-using Printf
-using Optimisers
-using Plots
-using FFTW
-
-device = CUDA.functional() ? gpu : cpu
-println("Arquitectura: 8 bits (FP8 E4M3: n=4 bits, eps=2^-4) | Dispositivo: ", CUDA.functional() ? "CUDA (GPU)" : "CPU")
-```
-
 ### 1. Operador FP8 E4M3, datos y esquema de ruido
 
 #### Operador matemático de punto flotante de 8 bits
