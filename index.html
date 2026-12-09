@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muestras de Audio — Análisis Numérico (WaveNetMini)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1f2937;
+      background-color: #f9fafb;
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 1.55rem; color: #111827; margin-bottom: 6px; }
+    .meta { color: #4b5563; font-size: 0.95rem; margin-bottom: 12px; }
+    .btn-repo {
+      display: inline-block;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .btn-repo:hover { background-color: #1e40af; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #f3f4f6;
+      font-weight: 600;
+      color: #111827;
+      font-size: 0.9rem;
+    }
+    audio { width: 240px; height: 36px; }
+    .nota { font-size: 0.88rem; color: #4b5563; }
+    footer { margin-top: 28px; font-size: 0.85rem; color: #6b7280; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Síntesis de tono puro (440 Hz) con WaveNetMini en distintas representaciones de punto flotante</h1>
+    <div class="meta">
+      <strong>Autor:</strong> Cristian Armando Reyes Rincón &nbsp;|&nbsp;
+      Universidad Nacional de Colombia — Análisis Numérico
+    </div>
+    <a class="btn-repo" href="https://github.com/crreyes-unal/ProyectoAnalisisNumerico" target="_blank">
+      Ver código y cuadernos en GitHub
+    </a>
+  </header>
+
+  <p>
+    Muestras de audio sintético de <strong>2 segundos</strong> (32&nbsp;000 muestras a 16&nbsp;000 Hz)
+    generadas desde ruido gaussiano puro mediante difusión inversa (<em>T</em> = 200 pasos) en cada formato numérico.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Representación</th>
+        <th>Esquema</th>
+        <th>Audio generado (2 s)</th>
+        <th>Observación espectral</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Referencia ideal</strong></td>
+        <td>Seno analítico 440 Hz</td>
+        <td>
+          <audio controls preload="metadata">
+            <source src="audios/referencia_440hz.wav" type="audio/wav">
+            Tu navegador no soporta audio HTML5.
+          </audio>
+        </td>
+        <td class="nota">Tono puro ideal (100% energía en 440 Hz).</td>
+      </tr>
+      <tr>
+        <td><strong>64 bits (<code>Float64</code>)</strong></td>
+        <td>Nativo</td>
+        <td>
+          <audio controls preload="metadata">
+            <source src="audios/audio_64bits.wav" type="audio/wav">
+          </audio>
+        </td>
+        <td class="nota">Frec. dom.: [Completar] Hz | Energía: [Completar]%</td>
+      </tr>
+      <tr>
+        <td><strong>32 bits (<code>Float32</code>)</strong></td>
+        <td>Nativo (línea base)</td>
+        <td>
+          <audio controls preload="metadata">
+            <source src="audios/audio_32bits.wav" type="audio/wav">
+          </audio>
+        </td>
+        <td class="nota">Frec. dom.: 445.3 Hz | Energía: 99.6–100.0%</td>
+      </tr>
+      <tr>
+        <td><strong>16 bits (<code>Float16</code>)</strong></td>
+        <td>Precisión mixta + DLS</td>
+        <td>
+          <audio controls preload="metadata">
+            <source src="audios/audio_16bits.wav" type="audio/wav">
+          </audio>
+        </td>
+        <td class="nota">Frec. dom.: [Completar] Hz | Energía: [Completar]%</td>
+      </tr>
+      <tr>
+        <td><strong>8 bits (FP8 E4M3)</strong></td>
+        <td>Mixto + STE (emulado)</td>
+        <td>
+          <audio controls preload="metadata">
+            <source src="audios/audio_8bits.wav" type="audio/wav">
+          </audio>
+        </td>
+        <td class="nota">Frec. dom.: [Completar] Hz | Ruido de cuantización visible.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Proyecto final de Análisis Numérico — Universidad Nacional de Colombia (2026).
+  </footer>
+</body>
+</html>
