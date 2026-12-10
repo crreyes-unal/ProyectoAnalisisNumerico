@@ -59,81 +59,75 @@
 </head>
 <body>
   <header>
-    <h1>Síntesis de tono puro (440 Hz) con WaveNetMini en distintas representaciones de punto flotante</h1>
+    <h1>Generación de muestras sonoras de 440 Hz con WaveNet en distintas precisiciones de punto flotante</h1>
     <div class="meta">
       <strong>Autor:</strong> Cristian Armando Reyes Rincón &nbsp;|&nbsp;
-      Universidad Nacional de Colombia — Análisis Numérico
+      Universidad Nacional de Colombia | Análisis numérico
     </div>
     <a class="btn-repo" href="https://github.com/crreyes-unal/ProyectoAnalisisNumerico" target="_blank">
-      Ver código y cuadernos en GitHub
+      Ver repositorio en GitHub
     </a>
   </header>
 
   <p>
-    Muestras de audio sintético de <strong>2 segundos</strong> (32&nbsp;000 muestras a 16&nbsp;000 Hz)
-    generadas desde ruido gaussiano puro mediante difusión inversa (<em>T</em> = 200 pasos) en cada formato numérico.
+    Muestras de audio sintético de 2 segundos
+    generadas desde ruido gaussiano puro mediante difusión inversa en 200 pasos en cada precisión numérica
   </p>
 
   <table>
     <thead>
       <tr>
         <th>Representación</th>
-        <th>Esquema</th>
         <th>Audio generado (2 s)</th>
-        <th>Observación espectral</th>
+        <th>Observación del espectro de potencia</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Referencia ideal</strong></td>
-        <td>Seno analítico 440 Hz</td>
+        <td><strong>Audio real</strong></td>
         <td>
           <audio controls preload="metadata">
             <source src="audios/referencia_440hz.wav" type="audio/wav">
             Tu navegador no soporta audio HTML5.
           </audio>
         </td>
-        <td class="nota">Tono puro ideal (100% energía en 440 Hz).</td>
+        <td class="nota">Tono puro, 100% energía en 440 Hz</td>
       </tr>
       <tr>
         <td><strong>64 bits (<code>Float64</code>)</strong></td>
-        <td>Nativo</td>
         <td>
           <audio controls preload="metadata">
             <source src="audios/audio_64bits.wav" type="audio/wav">
           </audio>
         </td>
-        <td class="nota">Frec. dom.: 437.5 Hz | Energía: 49.5%</td>
+        <td class="nota">Frecencia dominante: 437.5 Hz</td>
       </tr>
       <tr>
         <td><strong>32 bits (<code>Float32</code>)</strong></td>
-        <td>Nativo (línea base)</td>
         <td>
           <audio controls preload="metadata">
             <source src="audios/audio_32bits.wav" type="audio/wav">
           </audio>
         </td>
-        <td class="nota">Frec. dom.: 445.3 Hz | Energía: 99.6–100.0%</td>
+        <td class="nota">Frecencia dominante: 445.3 Hz</td>
       </tr>
       <tr>
         <td><strong>16 bits (<code>Float16</code>)</strong></td>
-        <td>Precisión mixta + DLS</td>
         <td>
           <audio controls preload="metadata">
             <source src="audios/audio_16bits.wav" type="audio/wav">
           </audio>
         </td>
-        <td class="nota">Frec. dom.: 437.5 Hz | Energía: 45.5%</td>
+        <td class="nota">Frecencia dominante: 437.5 Hz</td>
       </tr>
       <tr>
         <td><strong>8 bits (FP8 E4M3)</strong></td>
-        <td>Mixto + STE (emulado)</td>
         <td>
           <audio controls preload="metadata">
             <source src="audios/audio_8bits.wav" type="audio/wav">
           </audio>
         </td>
-        <td class="nota">Frec. dom.: 437.5 Hz | Energía: 1.6% (ruido de cuantización visible).</td>
+        <td class="nota">Frecencia dominante: 437.5 Hz</td>
       </tr>
     </tbody>
   </table>
