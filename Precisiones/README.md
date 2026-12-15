@@ -36,16 +36,9 @@ println("Dispositivo activo: ", CUDA.functional() ? "CUDA (GPU)" : "CPU")
 Para reproducir los resultados de cualquier arquitectura de manera adecuada, seguir el siguiente orden:
 
 1. Ejecutar el bloque de la **sección 2** de este archivo una sola vez al abrir la sesión de Julia.
-2. Elegir una arquitectura. Usar únicamente el código del archivo correspondiente a la precisión que se desea evaluar bien sea de 8, 16 o 32 bits.
+2. Elegir una arquitectura. Usar únicamente el código del archivo correspondiente a la precisión que se desea evaluar bien sea de 8, 16, 32 o 64 bits.
 3. Ejecutar en orden y de forma completa el flujo de esa arquitectura. El orden es tal cual el que aparece en los códigos. Se pueden correr en bloques distintos siempre que se mantenga el orden.
 4. En caso de querer ejecutar otra arquitectura en el mismo cuaderno, reiniciar el kernel (Si es desde un cuaderno Jupyter, dar en Reset Kernel) y realizar desde el paso 1. Esto evita problemas con el entorno.
 
-### Ápendice: Sobre la estructura de la carpeta
-
-* **`01:** Librerías, configuración de hardware e instrucciones de replicación (este archivo).
-* **`02`:** Descripción de los hiperparámetros, señal, arquitectura de WaveNetMini y esquema de entrenamiento compartidos por todos los experimentos.
-* **`03`:** Implementación en punto flotante de **8 bits**.
-* **`04`:** Implementación en precisión media de **16 bits**.
-* **`05`:** Implementación de referencia en precisión simple de **32 bits**.
 
 
